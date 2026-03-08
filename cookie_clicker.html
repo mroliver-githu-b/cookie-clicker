@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Cookie Clicker</title>
+
+<style>
+/* ===== PAGE STYLE ===== */
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#fff3cd;
+    margin:0;
+    padding:0;
+}
+
+/* Title */
+h1{
+    margin-top:20px;
+}
+
+/* Score text */
+#score{
+    font-size:28px;
+    font-weight:bold;
+    margin:20px;
+}
+
+/* ===== COOKIE BUTTON ===== */
+#cookie{
+    font-size:80px;
+    padding:40px;
+    border-radius:50%;
+    border:none;
+    cursor:pointer;
+    background:#d2691e;
+    box-shadow:0 6px #8b4513;
+}
+
+/* Makes cookie move slightly when clicked */
+#cookie:active{
+    box-shadow:0 2px #8b4513;
+    transform:translateY(4px);
+}
+
+/* ===== UPGRADE BUTTON ===== */
+#upgrade{
+    margin-top:30px;
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#4CAF50;
+    color:white;
+}
+
+#upgrade:disabled{
+    background:gray;
+    cursor:not-allowed;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍪 Simple Cookie Clicker</h1>
+
+<!-- Score display -->
+<div id="score">Cookies: 0</div>
+
+<!-- Big cookie button -->
+<button id="cookie">🍪</button>
+
+<br>
+
+<!-- Upgrade button -->
+<button id="upgrade">
+Upgrade: Double Click Power (Cost: 10 cookies)
+</button>
+
+<script>
+
+/*
+This is where the game logic lives.
+JavaScript makes the game interactive.
+*/
+
+// Current number of cookies
+let cookies = 0;
+
+// How many cookies you get each click
+let cookiesPerClick = 1;
+
+// Get elements from the page
+const scoreDisplay = document.getElementById("score");
+const cookieButton = document.getElementById("cookie");
+const upgradeButton = document.getElementById("upgrade");
+
+// Function to update score text on screen
+function updateScore(){
+    scoreDisplay.textContent = "Cookies: " + cookies;
+}
+
+// When the cookie is clicked
+cookieButton.onclick = function(){
+
+    // Add cookies based on click power
+    cookies += cookiesPerClick;
+
+    // Update score on screen
+    updateScore();
+
+    // Check if player can afford upgrade
+    if(cookies >= 10){
+        upgradeButton.disabled = false;
+    }
+};
+
+// Upgrade button click
+upgradeButton.onclick = function(){
+
+    // Check if player has enough cookies
+    if(cookies >= 10){
+
+        // Spend cookies
+        cookies -= 10;
+
+        // Increase click power
+        cookiesPerClick = 2;
+
+        // Disable upgrade after buying
+        upgradeButton.disabled = true;
+
+        // Change text to show upgrade is owned
+        upgradeButton.textContent = "Upgrade Purchased!";
+
+        // Update score
+        updateScore();
+    }
+};
+
+// Start with upgrade disabled
+upgradeButton.disabled = true;
+
+// Show starting score
+updateScore();
+
+</script>
+
+</body>
+</html>
